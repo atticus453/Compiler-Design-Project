@@ -1,0 +1,124 @@
+//golden compiler
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0 Testcase/Basic/0.c  -o codegen1.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen1.S  -o n.out
+spike pk n.out 
+
+// arithm1
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/ArithmeticExpression/0.c  -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+// arithm2
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/ArithmeticExpression/1.c  -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+
+// pointer1
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/Pointer/0.c   -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+// pointer 2
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/Pointer/1.c   -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+
+// Jump1
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/Jump/0.c   -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+
+// Jump2
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/Jump/1.c   -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+
+
+// Func1
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/Function/0.c   -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+
+// Func2
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/Function/1.c   -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+
+// My Jump3
+riscv64-unknown-elf-gcc -S -c -DHIGH=1 -DLOW=0  Testcase/my3.c   -o codegen3.S
+riscv64-unknown-elf-gcc Spike/assembly/main.c  codegen3.S  -o n.out
+spike pk n.out 
+———————————————————
+// normal compile
+// basic
+./hw3_compiler < Testcase/Basic/0.c 
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out 
+
+// arithm1
+make clean
+make
+./hw3_compiler < Testcase/ArithmeticExpression/0.c 
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out 
+
+// arithm2
+make clean
+make
+./hw3_compiler < Testcase/ArithmeticExpression/1.c 
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out 
+
+
+// pointer 1
+make clean
+make
+./hw3_compiler < Testcase/Pointer/0.c 
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out 
+
+// pointer 2
+make clean
+make
+./hw3_compiler < Testcase/Pointer/1.c 
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out 
+
+//Jump1
+make clean
+make
+./hw3_compiler < Testcase/Jump/0.c  
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out 
+
+
+//Jump2
+make clean
+make
+./hw3_compiler < Testcase/Jump/1.c  
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out
+
+
+// Func1
+make clean
+make
+./hw3_compiler < Testcase/Function/0.c  
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out 
+
+
+// Func2
+make clean
+make
+./hw3_compiler < Testcase/Function/1.c  
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out
+
+
+
+//My Jump 3
+make clean
+make
+./hw3_compiler < Testcase/my3.c  
+riscv64-unknown-elf-gcc Spike/assembly/main.c  output.s  -o m.out
+spike pk m.out
+
